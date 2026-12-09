@@ -88,14 +88,14 @@ try spamSieve.trainMessage(subject: subject,
 
 If your app uses the [hardened runtime](https://developer.apple.com/documentation/security/hardened-runtime), you’ll need to add [Apple events permission](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.automation.apple-events) to your entitlements:
 
-```plist
+```xml
 <key>com.apple.security.automation.apple-events</key>
 <true/>
 ```
 
 If your app is [sandboxed](https://developer.apple.com/library/archive/documentation/Miscellaneous/Reference/EntitlementKeyReference/Chapters/EnablingAppSandbox.html), you’ll need to add permission for it to [target SpamSieve](https://developer.apple.com/library/archive/documentation/Miscellaneous/Reference/EntitlementKeyReference/Chapters/EnablingAppSandbox.html#//apple_ref/doc/uid/TP40011195-CH4-SW25):
 
-```plist
+```xml
 <key>com.apple.security.scripting-targets</key>
 <dict>
     <key>com.c-command.SpamSieve</key>
