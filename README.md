@@ -83,3 +83,25 @@ try spamSieve.trainMessage(subject: subject,
                            category: .good)
 // Now the mail client should move the message to Inbox and perhaps mark it as unread.
 ```
+
+# Deployment
+
+If your app uses the [hardened runtime](https://developer.apple.com/documentation/security/hardened-runtime), you’ll need to add [Apple events permission](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.automation.apple-events) to your entitlements:
+
+```plist
+<key>com.apple.security.automation.apple-events</key>
+<true/>
+```
+
+If your app is [sandboxed](https://developer.apple.com/library/archive/documentation/Miscellaneous/Reference/EntitlementKeyReference/Chapters/EnablingAppSandbox.html), you’ll need to add permission for it to [target SpamSieve](https://developer.apple.com/library/archive/documentation/Miscellaneous/Reference/EntitlementKeyReference/Chapters/EnablingAppSandbox.html#//apple_ref/doc/uid/TP40011195-CH4-SW25):
+
+```plist
+<key>com.apple.security.scripting-targets</key>
+<dict>
+    <key>com.c-command.SpamSieve</key>
+    <array>
+        <string>com.c-command.spamsieve.classify</string>
+        <string>com.c-command.spamsieve.train</string>
+    </array>
+</dict>
+```
